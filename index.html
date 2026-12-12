@@ -14,7 +14,7 @@
   <style>
     :root {
       --parchment: #FDF8EE;
-      --cenote-deep: #062836;
+      --cenote-deep: #052633;
       --cenote-teal: #0E7490;
       --cenote-glow: #22D3EE;
     }
@@ -40,7 +40,7 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Hide scrollbars while keeping smooth horizontal scrolling */
+    /* Hide scrollbars while preserving smooth horizontal panning */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -58,7 +58,7 @@
       cursor: grabbing;
     }
 
-    /* Hotspot Buttons (Always clickable, z-index 30) */
+    /* Hotspot Buttons */
     .hotspot {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -75,24 +75,13 @@
       transform: translate(-50%, -50%) scale(0.94);
     }
 
-    /* Pulsing Amber/Gold Beacon for Undiscovered Hotspots */
+    /* Pulsing Beacon for Undiscovered Hotspots */
     @keyframes amberPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85), 0 6px 16px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.88), 0 6px 16px rgba(0, 0, 0, 0.45);
       }
       50% {
         box-shadow: 0 0 0 14px rgba(251, 191, 36, 0), 0 6px 20px rgba(0, 0, 0, 0.55);
-      }
-    }
-
-    @keyframes hintBeacon {
-      0%, 100% {
-        transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.95), 0 0 26px rgba(250, 204, 21, 0.95);
-      }
-      50% {
-        transform: translate(-50%, -50%) scale(1.22);
-        box-shadow: 0 0 0 22px rgba(56, 189, 248, 0), 0 0 36px rgba(250, 204, 21, 1);
       }
     }
 
@@ -100,16 +89,7 @@
       animation: amberPulse 2.1s infinite;
     }
 
-    .hints-active .hotspot-undiscovered {
-      animation: hintBeacon 1.3s infinite;
-    }
-
-    .hotspot-spotlight {
-      animation: hintBeacon 0.85s infinite !important;
-      z-index: 45 !important;
-    }
-
-    /* In-Scene Portal Button (z-index 40) */
+    /* In-Scene Glowing Portal Button */
     @keyframes portalPulse {
       0%, 100% {
         box-shadow: 0 0 18px rgba(34, 211, 238, 0.9), 0 0 40px rgba(6, 182, 212, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.7);
@@ -150,7 +130,7 @@
 
     /* Stamp Celebration Animation */
     @keyframes stampSlam {
-      0% { transform: scale(2.1) rotate(-14deg); opacity: 0; }
+      0% { transform: scale(2.0) rotate(-14deg); opacity: 0; }
       70% { transform: scale(0.94) rotate(-4deg); opacity: 1; }
       100% { transform: scale(1) rotate(-4deg); opacity: 1; }
     }
@@ -158,12 +138,12 @@
       animation: stampSlam 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Dive Transition Overlay & Rising Bubbles */
+    /* Dive Transition Curtain & Rising Bubbles */
     #dive-overlay {
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.4s ease;
-      background: radial-gradient(circle at center, rgba(34, 211, 238, 0.9) 0%, rgba(6, 40, 54, 0.98) 100%);
+      transition: opacity 0.38s ease;
+      background: radial-gradient(circle at center, rgba(34, 211, 238, 0.92) 0%, rgba(5, 38, 51, 0.98) 100%);
     }
     #dive-overlay.active {
       pointer-events: all;
@@ -208,9 +188,9 @@
 
   <!-- ==================== TOP HUD BAR ==================== -->
   <header class="hud fixed top-0 left-0 right-0 z-50 px-3 pt-2.5 sm:px-4 sm:pt-3 pointer-events-none">
-    <div class="max-w-7xl mx-auto bg-cyan-950/88 backdrop-blur-md border border-cyan-300/30 rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+    <div class="max-w-7xl mx-auto bg-teal-950/85 backdrop-blur-md border border-teal-300/30 rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
       
-      <!-- Brand Title + Active Zone Pill -->
+      <!-- Brand Title + Active Zone Subtitle -->
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center text-xl shadow-inner border border-cyan-200/60 shrink-0">
           🐢
@@ -219,50 +199,44 @@
           <h1 class="text-white font-display font-bold text-base sm:text-lg tracking-wide">
             Cenote Explorer
           </h1>
-          <span id="zone-badge" class="inline-block text-[11px] font-extrabold text-cyan-200 uppercase tracking-wider">
+          <span id="zone-badge" class="inline-block text-[11px] font-extrabold text-teal-200 uppercase tracking-wider">
             Zone 1: Sunlit Shallows
           </span>
         </div>
       </div>
 
-      <!-- Zone Switcher Pills (Dive / Surface from anywhere) -->
-      <div class="flex items-center bg-cyan-900/80 p-1 rounded-xl border border-cyan-400/25">
+      <!-- Zone Quick-Switch Pills -->
+      <div class="flex items-center bg-teal-900/80 p-1 rounded-xl border border-teal-400/25">
         <button id="btn-zone-1" onclick="switchZone(1, true)" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-amber-400 text-cyan-950 shadow">
           <span>☀️</span>
-          <span class="hidden sm:inline">Zone 1: Sunlit Shallows</span>
+          <span class="hidden sm:inline">Zone 1: Shallows</span>
           <span class="sm:hidden">Shallows</span>
         </button>
-        <button id="btn-zone-2" onclick="switchZone(2, true)" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 text-cyan-100 hover:bg-cyan-800/70">
+        <button id="btn-zone-2" onclick="switchZone(2, true)" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 text-teal-100 hover:bg-teal-800/70">
           <span>🌊</span>
-          <span class="hidden sm:inline">Zone 2: Deep Cavern</span>
+          <span class="hidden sm:inline">Zone 2: Cavern</span>
           <span class="sm:hidden">Cavern</span>
         </button>
       </div>
 
       <!-- Action Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Load Your Panoramas -->
-        <button onclick="openUploadModal()" title="Load your downloaded Nano Banana panoramas" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white border border-teal-300/40 shadow-sm transition-all cursor-pointer flex items-center gap-1.5">
-          <span>🖼️</span>
-          <span class="hidden md:inline">Load Your Panoramas</span>
-        </button>
-
-        <!-- Show All Hints Toggle -->
-        <button id="btn-hint-toggle" onclick="toggleHints()" title="Make all undiscovered hotspots glow!" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-900/90 hover:bg-cyan-800 text-cyan-100 border border-cyan-400/30 transition-all cursor-pointer flex items-center gap-1.5">
-          <span>🔍</span>
-          <span class="hidden lg:inline">Show All Hints</span>
-        </button>
-
-        <!-- Sound Toggle -->
-        <button id="btn-audio-toggle" onclick="toggleAudio()" title="Toggle Sound Effects" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-900/90 hover:bg-cyan-800 text-cyan-100 border border-cyan-400/30 transition-all cursor-pointer flex items-center gap-1.5">
-          <span id="audio-icon">🔊</span>
-          <span id="audio-label" class="hidden xl:inline">Sound On</span>
-        </button>
-
         <!-- Explorer Journal Button -->
         <button onclick="openJournal()" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-cyan-950 shadow-md border border-amber-200 transition-all cursor-pointer flex items-center gap-1.5">
           <span>📓</span>
           <span id="journal-progress">0 / 12 Found</span>
+        </button>
+
+        <!-- Audio SFX Toggle -->
+        <button id="btn-audio-toggle" onclick="toggleAudio()" title="Toggle Sound Effects" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-900/90 hover:bg-teal-800 text-teal-100 border border-teal-400/30 transition-all cursor-pointer flex items-center gap-1.5">
+          <span id="audio-icon">🔊</span>
+          <span id="audio-label" class="hidden lg:inline">SFX On</span>
+        </button>
+
+        <!-- Custom Art Button -->
+        <button onclick="openUploadModal()" title="View or override panorama artwork" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white border border-teal-300/40 shadow-sm transition-all cursor-pointer flex items-center gap-1.5">
+          <span>🖼️</span>
+          <span class="hidden md:inline">Custom Art</span>
         </button>
       </div>
     </div>
@@ -271,25 +245,25 @@
   <!-- ==================== PANORAMA EXPLORATION STAGE ==================== -->
   <main class="relative flex-1 w-full h-full overflow-hidden">
     
-    <!-- Edge Pan Buttons -->
-    <button onclick="panBy(-380)" aria-label="Pan Left" class="hud fixed left-3 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-cyan-950/80 hover:bg-cyan-900 text-white border-2 border-cyan-300/60 shadow-xl flex items-center justify-center text-xl font-bold backdrop-blur-sm transition-transform active:scale-90 cursor-pointer">
+    <!-- Left / Right Edge Pan Buttons -->
+    <button onclick="panBy(-380)" aria-label="Pan Left" class="hud fixed left-3 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-teal-950/80 hover:bg-teal-900 text-white border-2 border-teal-300/60 shadow-xl flex items-center justify-center text-xl font-bold backdrop-blur-sm transition-transform active:scale-90 cursor-pointer">
       ◀
     </button>
-    <button onclick="panBy(380)" aria-label="Pan Right" class="hud fixed right-3 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-cyan-950/80 hover:bg-cyan-900 text-white border-2 border-cyan-300/60 shadow-xl flex items-center justify-center text-xl font-bold backdrop-blur-sm transition-transform active:scale-90 cursor-pointer">
+    <button onclick="panBy(380)" aria-label="Pan Right" class="hud fixed right-3 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-teal-950/80 hover:bg-teal-900 text-white border-2 border-teal-300/60 shadow-xl flex items-center justify-center text-xl font-bold backdrop-blur-sm transition-transform active:scale-90 cursor-pointer">
       ▶
     </button>
 
     <!-- Scrollable Panorama Viewport -->
     <div id="panorama-viewport" class="w-full h-full overflow-x-auto overflow-y-hidden no-scrollbar relative">
-      <!-- Exact 21:9 aspect ratio container matching full height (~2.33x height width) -->
+      <!-- Exact 21:9 aspect ratio container locked to viewport height -->
       <div id="panorama-stage" class="relative inline-block h-full align-top" style="aspect-ratio: 21 / 9;">
         
-        <!-- Built-in Painterly High-Res HTML5 Canvas Artwork (2100x900) -->
+        <!-- Built-in Painterly High-Res HTML5 Canvas Fallback (2100x900) -->
         <canvas id="fallback-canvas" width="2100" height="900" class="w-full h-full block select-none pointer-events-none"></canvas>
 
-        <!-- Custom Uploaded Nano Banana Image Layer -->
+        <!-- Repo File or Browser Upload Panorama Image Layer -->
         <img
-          id="custom-panorama-img"
+          id="panorama-img"
           src=""
           alt="Yucatán Cenote Panorama"
           draggable="false"
@@ -304,44 +278,44 @@
 
   <!-- ==================== DIVE BUDDY "I SPY" BAR (BOTTOM HUD) ==================== -->
   <footer class="hud fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 sm:px-5 sm:pb-4 pointer-events-none">
-    <div class="max-w-5xl mx-auto parchment-card rounded-2xl p-3 sm:p-3.5 pointer-events-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+    <div id="buddy-bar" class="max-w-5xl mx-auto parchment-card rounded-2xl p-3 sm:p-3.5 pointer-events-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3 transition-all">
       
-      <!-- Dive Buddy Avatar + Clue -->
+      <!-- Dive Buddy Avatar + Riddle -->
       <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-700 text-white flex items-center justify-center text-2xl shadow-md border-2 border-teal-200">
+        <div id="buddy-avatar" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-700 text-white flex items-center justify-center text-2xl shadow-md border-2 border-teal-200">
           🤿
         </div>
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 mb-0.5">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900 bg-teal-100 px-2 py-0.5 rounded-full">
+          <div class="flex items-center gap-2 mb-0.5 flex-wrap">
+            <span id="buddy-tag" class="text-xs font-extrabold uppercase tracking-wider text-teal-900 bg-teal-100 px-2 py-0.5 rounded-full">
               Dive Buddy I Spy
             </span>
             <span id="buddy-zone-count" class="text-xs font-extrabold text-amber-800">
-              0/6 in this zone
+              0 / 6 in this zone
             </span>
           </div>
           <p id="buddy-clue-text" class="text-sm sm:text-base font-bold text-slate-800 leading-snug">
-            Drag left & right to explore! Tap any glowing ? badge to discover cenote wildlife.
+            Drag left and right to explore! Tap any glowing ? badge to discover cenote wildlife.
           </p>
         </div>
       </div>
 
-      <!-- Quick Action Buttons -->
+      <!-- Dive Buddy Controls -->
       <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end shrink-0">
-        <button onclick="showMeWhere()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1">
-          <span>📍</span> Show Me Where
+        <button onclick="readClueAloud()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1.5">
+          <span>🗣️</span> Read Aloud
         </button>
-        <button onclick="nextClue()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition-all active:scale-95 cursor-pointer">
-          Next Clue ➔
+        <button id="btn-new-clue" onclick="nextClue()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition-all active:scale-95 cursor-pointer">
+          New Clue ➔
         </button>
-        <button id="cyoa-action-btn" onclick="switchZone(currentZone === 1 ? 2 : 1, true)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-900 hover:bg-cyan-800 text-cyan-100 shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1">
-          <span>🌊</span> Dive into Cavern!
+        <button id="btn-zone-cta" onclick="switchZone(currentZone === 1 ? 2 : 1, true)" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-900 hover:bg-cyan-800 text-cyan-100 shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-1.5">
+          <span>🌊</span> Dive Deeper!
         </button>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== FIELD GUIDE MODAL ==================== -->
+  <!-- ==================== FIELD GUIDE CARD MODAL ==================== -->
   <div id="species-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cyan-950/75 backdrop-blur-sm" onclick="closeSpeciesModal(event)">
     <div class="parchment-card rounded-3xl max-w-lg w-full p-5 sm:p-7 relative animate-modal-pop" onclick="event.stopPropagation()">
       <button onclick="closeSpeciesModal()" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-slate-700 font-bold text-lg flex items-center justify-center cursor-pointer">
@@ -354,8 +328,8 @@
           🐦
         </div>
         <div>
-          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-200 text-amber-900 mb-1">
-            Guardian of the Cenotes
+          <span id="modal-zone-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-100 text-teal-900 mb-1">
+            Zone 1: Sunlit Shallows
           </span>
           <h2 id="modal-english" class="text-2xl sm:text-3xl font-display font-bold text-cyan-950 leading-tight">
             Turquoise-browed Motmot
@@ -363,7 +337,7 @@
         </div>
       </div>
 
-      <!-- Spanish & Yucatec Maya Cards -->
+      <!-- Spanish & Yucatec Maya Badges -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
         <div class="bg-white/90 rounded-2xl p-3 border-2 border-teal-200 flex flex-col justify-between gap-2">
           <div>
@@ -371,7 +345,7 @@
             <p id="modal-spanish" class="text-lg font-display font-bold text-slate-800 leading-tight mt-0.5">Pájaro Toh</p>
           </div>
           <button onclick="speakSpanish()" class="w-full py-1.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition-transform active:scale-95 cursor-pointer">
-            <span>🔊</span> Listen in Spanish
+            <span>🔊</span> Listen (ES)
           </button>
         </div>
 
@@ -380,9 +354,9 @@
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">🌿 Yucatec Maya</span>
             <p id="modal-maya" class="text-lg font-display font-bold text-slate-800 leading-tight mt-0.5">Toh</p>
           </div>
-          <p id="modal-maya-pron" class="text-xs font-bold text-amber-900/80 bg-amber-50 px-2 py-1 rounded-lg border border-amber-200/70">
-            Pronounced "Toh"
-          </p>
+          <span class="inline-block text-[11px] font-bold text-amber-900/80 bg-amber-50 px-2 py-1 rounded-lg border border-amber-200/70">
+            Yucatán Heritage Name
+          </span>
         </div>
       </div>
 
@@ -397,12 +371,17 @@
         <p id="modal-fact" class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed"></p>
       </div>
 
-      <!-- Footer Stamp Action -->
-      <div class="flex items-center justify-between gap-3">
+      <!-- Footer Stamp Status & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div id="modal-stamp-status" class="text-sm font-extrabold text-emerald-700"></div>
-        <button id="modal-stamp-btn" onclick="stampCurrentSpecies()" class="px-5 py-3 rounded-2xl bg-gradient-to-b from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-display font-bold text-base shadow-lg transition-transform active:scale-95 cursor-pointer">
-          Stamp in Journal! ✨
-        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="closeAndNextClue()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-display font-bold text-sm sm:text-base transition-transform active:scale-95 cursor-pointer">
+            Next Clue
+          </button>
+          <button onclick="closeSpeciesModal()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-b from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-display font-bold text-sm sm:text-base shadow-lg transition-transform active:scale-95 cursor-pointer">
+            Keep Exploring
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -416,17 +395,17 @@
             <span>📓</span> Yucatán Explorer Journal
           </h2>
           <p class="text-xs sm:text-sm font-bold text-slate-600">
-            Collect all 12 Cenote Field Guide stamps! Tap any discovered stamp to read it again.
+            Collect all 12 cenote stamps! Tap any discovered card to hear its Spanish name again.
           </p>
         </div>
-        <button onclick="closeJournal()" class="w-10 h-10 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-slate-700 font-bold text-lg flex items-center justify-center cursor-pointer shrink-0">
+        <button onclick="closeJournal()" aria-label="Close Journal" class="w-10 h-10 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-slate-700 font-bold text-lg flex items-center justify-center cursor-pointer shrink-0">
           ✕
         </button>
       </div>
 
       <div id="completion-banner" class="hidden mx-5 mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-amber-500 text-center shadow-md">
         <p class="font-display font-bold text-xl sm:text-2xl text-cyan-950">
-          🎉 Master Cenote Explorer! 12 / 12 Discovered! 🎉
+          🏆 Master Cenote Explorer! 12 / 12 Discovered! 🏆
         </p>
         <p class="text-sm font-bold text-amber-950 mt-0.5">
           ¡Felicidades! You explored from the sunlit jungle rim all the way down to the mysterious halocline!
@@ -437,7 +416,7 @@
     </div>
   </div>
 
-  <!-- ==================== LOAD YOUR PANORAMAS MODAL (INDEXEDDB PERSISTENT) ==================== -->
+  <!-- ==================== CUSTOM ART & REPO SOURCE MODAL ==================== -->
   <div id="upload-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cyan-950/80 backdrop-blur-sm" onclick="closeUploadModal(event)">
     <div class="parchment-card rounded-3xl max-w-2xl w-full p-5 sm:p-7 relative animate-modal-pop" onclick="event.stopPropagation()">
       <button onclick="closeUploadModal()" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-slate-700 font-bold text-lg flex items-center justify-center cursor-pointer">
@@ -445,56 +424,62 @@
       </button>
 
       <h2 class="text-2xl font-display font-bold text-cyan-950 flex items-center gap-2 mb-1">
-        <span>🖼️</span> Load Your Nano Banana Panoramas
+        <span>🖼️</span> Custom Panorama Art
       </h2>
       <p class="text-xs sm:text-sm font-bold text-slate-600 mb-5">
-        Drag & drop (or pick) your two downloaded 21:9 cenote images below. They save automatically in your browser so you don't have to re-upload them!
+        This app automatically loads <code class="bg-amber-100 px-1.5 py-0.5 rounded text-amber-900">zone1.jpg</code> &amp; <code class="bg-amber-100 px-1.5 py-0.5 rounded text-amber-900">zone2.jpg</code> (or <code>.jpeg</code> / <code>.png</code>) from your GitHub repo. You can also drop custom images below to override them in this browser.
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Zone 1 Dropzone -->
-        <div id="dropzone-1" class="bg-white/90 rounded-2xl p-4 border-2 border-dashed border-teal-400 transition-all flex flex-col items-center text-center gap-3">
+        <!-- Zone 1 Slot -->
+        <div id="dropzone-1" class="bg-white/90 rounded-2xl p-4 border-2 border-dashed border-teal-400 transition-all flex flex-col items-center text-center gap-2.5">
           <div id="thumb-zone-1" class="w-full h-24 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-3xl overflow-hidden">
             ☀️
           </div>
           <div>
             <p class="font-display font-bold text-cyan-950 text-base">Zone 1: Sunlit Shallows</p>
-            <p id="status-zone-1" class="text-xs font-bold text-teal-700 mt-0.5">Using built-in storybook art</p>
+            <p id="source-zone-1" class="text-xs font-extrabold text-teal-700 mt-0.5">Source: Built-in Illustration</p>
           </div>
           <label class="w-full py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold cursor-pointer shadow-sm transition-transform active:scale-95">
-            Drop or Choose Zone 1 Image
+            Drop or Upload Zone 1
             <input type="file" accept="image/*" class="hidden" onchange="handleImageFile(1, event.target.files[0])" />
           </label>
+          <button onclick="resetZoneUpload(1)" class="text-xs font-extrabold text-slate-500 hover:text-rose-700 cursor-pointer">
+            Reset to Repo File
+          </button>
         </div>
 
-        <!-- Zone 2 Dropzone -->
-        <div id="dropzone-2" class="bg-white/90 rounded-2xl p-4 border-2 border-dashed border-cyan-500 transition-all flex flex-col items-center text-center gap-3">
+        <!-- Zone 2 Slot -->
+        <div id="dropzone-2" class="bg-white/90 rounded-2xl p-4 border-2 border-dashed border-cyan-500 transition-all flex flex-col items-center text-center gap-2.5">
           <div id="thumb-zone-2" class="w-full h-24 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-3xl overflow-hidden">
             🌊
           </div>
           <div>
             <p class="font-display font-bold text-cyan-950 text-base">Zone 2: Deep Cavern</p>
-            <p id="status-zone-2" class="text-xs font-bold text-cyan-700 mt-0.5">Using built-in storybook art</p>
+            <p id="source-zone-2" class="text-xs font-extrabold text-cyan-700 mt-0.5">Source: Built-in Illustration</p>
           </div>
           <label class="w-full py-2 px-3 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-extrabold cursor-pointer shadow-sm transition-transform active:scale-95">
-            Drop or Choose Zone 2 Image
+            Drop or Upload Zone 2
             <input type="file" accept="image/*" class="hidden" onchange="handleImageFile(2, event.target.files[0])" />
           </label>
+          <button onclick="resetZoneUpload(2)" class="text-xs font-extrabold text-slate-500 hover:text-rose-700 cursor-pointer">
+            Reset to Repo File
+          </button>
         </div>
       </div>
 
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <button onclick="resetAllCustomImages()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs sm:text-sm font-extrabold cursor-pointer">
-          Reset to Built-in Art
+        <button onclick="resetAllUploads()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs sm:text-sm font-extrabold cursor-pointer">
+          Reset Both to Repo File
         </button>
         <button onclick="closeUploadModal()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-cyan-950 font-display font-bold text-base shadow cursor-pointer">
-          Done Exploring!
+          Done
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== DIVE TRANSITION OVERLAY ==================== -->
+  <!-- ==================== DIVE TRANSITION CURTAIN ==================== -->
   <div id="dive-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden">
     <div id="bubbles-container" class="absolute inset-0 pointer-events-none"></div>
     <div class="relative z-10 text-center px-6">
@@ -510,15 +495,16 @@
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    // ==================== 1. EXACT ZONE & SPECIES DATA ====================
+    // ==================== 1. ZONES & SPECIES DATA ====================
     const ZONES = {
       1: {
         id: 1,
         name: "Sunlit Shallows & Jungle Rim",
         shortName: "Zone 1: Sunlit Shallows",
+        repoCandidates: ["./zone1.jpg", "./zone1.jpeg", "./zone1.png"],
         portal: {
-          left: 87,
-          top: 79,
+          left: 86,
+          top: 80,
           label: "Dive Into Deep Cavern →",
           icon: "🌊",
           targetZone: 2
@@ -528,9 +514,10 @@
         id: 2,
         name: "Deep Cavern & Halocline",
         shortName: "Zone 2: Deep Cavern",
+        repoCandidates: ["./zone2.jpg", "./zone2.jpeg", "./zone2.png"],
         portal: {
-          left: 13,
-          top: 40,
+          left: 12,
+          top: 46,
           label: "← Swim Up to Shallows",
           icon: "☀️",
           targetZone: 1
@@ -539,20 +526,18 @@
     };
 
     const SPECIES = [
-      // ZONE 1: Sunlit Shallows & Jungle Rim
+      // ZONE 1 — Sunlit Shallows & Jungle Rim
       {
         id: "motmot",
         zone: 1,
         name: "Turquoise-browed Motmot",
         emoji: "🐦",
         left: 17,
-        top: 30,
+        top: 31,
         spanish: "Pájaro Toh",
         maya: "Toh",
-        mayaPron: 'Pronounced "Toh"',
-        badge: "Guardian of the Cenotes",
-        clue: "Look high on the left for a colorful bird whose tail looks like two tiny blue tennis rackets!",
-        fact: "The Motmot swings its long racket-shaped tail back and forth like a clock pendulum to warn predators it has spotted them. Ancient Maya legends call it the guardian of the cenotes!"
+        clue: "Look high on a branch on the left for a colorful bird whose tail looks like two tiny blue tennis rackets!",
+        fact: "Known as the guardian of the cenotes, the Motmot swings its long racket-shaped tail back and forth like a pendulum."
       },
       {
         id: "iguana",
@@ -560,13 +545,11 @@
         name: "Green Iguana",
         emoji: "🦎",
         left: 25,
-        top: 47,
+        top: 48,
         spanish: "Iguana verde",
-        maya: "Tolok",
-        mayaPron: 'Pronounced "Toh-lohk"',
-        badge: "Sun Bather",
-        clue: "Someone bright green is soaking up the sunshine on a mossy rock ledge below the ferns.",
-        fact: "Green iguanas love warming up on sunny limestone rocks above cenotes. If they get startled, they can leap straight into the water and swim away using their strong tails!"
+        maya: "Huuh",
+        clue: "Spot a scaly green sunbather resting on a mossy rock ledge below the ferns.",
+        fact: "Iguanas are great swimmers! If startled, they can dive straight into the cenote and hold their breath underwater."
       },
       {
         id: "swallows",
@@ -577,38 +560,32 @@
         top: 26,
         spanish: "Golondrina pueblera",
         maya: "Kusam",
-        mayaPron: 'Pronounced "Koo-sahm"',
-        badge: "Sky Acrobat",
-        clue: "Look up near the rocky stalactites for tiny birds swooping through the golden sunbeams.",
-        fact: "Cave swallows build cozy mud nests high up on the shaded limestone walls of cenotes, safe from jungle predators, and zip out over the water to catch insects."
+        clue: "Look up near the hanging limestone stalactites for tiny birds swooping through the sunbeams.",
+        fact: "Cave swallows build cup-shaped mud nests tucked safely high inside the cenote ceiling."
       },
       {
         id: "lilies",
         zone: 1,
         name: "Water Lilies",
         emoji: "🪷",
-        left: 57,
-        top: 61,
+        left: 58,
+        top: 62,
         spanish: "Nenúfar",
         maya: "Naab",
-        mayaPron: 'Pronounced "Nahb"',
-        badge: "Floating Garden",
-        clue: "Spot the floating white flowers with long roots dangling down like underwater curtains.",
-        fact: "Cenote water lilies float on the calm surface while their long stems anchor them down below. Small fish and baby turtles love hiding in the shade beneath their big round pads."
+        clue: "Check the water's surface—these floating flowers dangle long roots down like underwater curtains.",
+        fact: "Water lilies shade the shallows and give tiny fish a safe hiding spot among their dangling roots."
       },
       {
         id: "cichlids",
         zone: 1,
         name: "Mayan Cichlids",
         emoji: "🐟",
-        left: 15,
+        left: 16,
         top: 80,
         spanish: "Mojarra castarrica",
-        maya: "X-tuch",
-        mayaPron: 'Pronounced "Sh-tooch"',
-        badge: "Root Explorer",
-        clue: "Check underwater on the far left—a striped school of fish is darting through the tangled tree roots.",
-        fact: "Mayan cichlids have bold dark stripes that help them camouflage among the submerged strangler fig roots. They are brave little fish that guard their nests fiercely!"
+        maya: "Kay",
+        clue: "Peek underwater on the far left—a striped school of fish is hiding among the tangled tree roots.",
+        fact: "Mayan cichlids are tough native fish that love weaving through submerged strangler fig roots."
       },
       {
         id: "turtle",
@@ -619,54 +596,46 @@
         top: 76,
         spanish: "Tortuga de agua dulce",
         maya: "Áak",
-        mayaPron: 'Pronounced "Ahk"',
-        badge: "Sunbeam Glider",
-        clue: "Look underwater right in the golden sunbeams for a shelled swimmer gliding past.",
-        fact: "Freshwater turtles glide effortlessly through the crystal-clear rainwater of Yucatán cenotes, popping their noses above the surface to breathe and climbing onto logs to sunbathe."
+        clue: "Look right in the golden underwater sunbeams for a shelled swimmer gliding gracefully.",
+        fact: "Cenote turtles swim in crystal-clear rainwater filtered naturally through miles of limestone rock."
       },
 
-      // ZONE 2: Deep Cavern & Halocline
+      // ZONE 2 — Deep Cavern & Halocline
       {
         id: "bats",
         zone: 2,
         name: "Cave Bats",
         emoji: "🦇",
         left: 43,
-        top: 11,
+        top: 10,
         spanish: "Murciélago de cueva",
         maya: "Sots'",
-        mayaPron: 'Pronounced "Sohts"',
-        badge: "Night Flyer",
-        clue: "Look way up in the bright dry pocket in the cave ceiling where three tiny sleepers hang upside down.",
-        fact: "Cave bats roost in dry air pockets high above the cenote water during the day. At sunset, they fly out into the jungle to eat thousands of mosquitoes and pollinate night-blooming flowers!"
+        clue: "Look above the waterline in the dry ceiling pocket—three tiny sleepers are hanging upside down!",
+        fact: "Cave bats roost in dry air pockets above cenotes and fly out at dusk to eat thousands of jungle insects."
       },
       {
         id: "brotula",
         zone: 2,
         name: "Mexican Blind Brotula",
         emoji: "🐠",
-        left: 51,
-        top: 41,
+        left: 49,
+        top: 42,
         spanish: "Dama blanca",
         maya: "Sak kay",
-        mayaPron: 'Pronounced "Sahk kye" ("white fish")',
-        badge: "No Eyes Needed!",
-        clue: "Find two pale, pinkish fish swimming right above the wavy glassy layer in the middle of the cave.",
-        fact: "This rare cave fish lives in pitch-black underground rivers, so over thousands of years it lost its eyes and skin color! Instead of seeing, it feels tiny ripples in the water to find food."
+        clue: "Spot two pale, pinkish cave fish swimming underwater right in the teal light shafts.",
+        fact: "Because they live in dark underground caves, blind brotulas evolved without working eyes and sense tiny ripples in the water instead."
       },
       {
         id: "halocline",
         zone: 2,
         name: "The Halocline",
         emoji: "✨",
-        left: 65,
-        top: 55,
+        left: 58,
+        top: 58,
         spanish: "Haloclina",
-        maya: "Ch'och' ha'",
-        mayaPron: 'Salty water layer',
-        badge: "Underwater River",
-        clue: "Tap the wavy, shimmering mirror-like line stretching right across the middle of the cavern.",
-        fact: "A halocline happens where lighter fresh rainwater floats right on top of heavier, salty ocean water that sneaks in through underground tunnels! When divers swim through it, everything looks blurry and magical."
+        maya: "—",
+        clue: "Find the misty, shimmering wave floating halfway down underwater where two kinds of water meet.",
+        fact: "A halocline forms where lighter freshwater floats right on top of heavier, salty ocean water flowing in from underground tunnels!"
       },
       {
         id: "shrimp",
@@ -674,13 +643,11 @@
         name: "Blind Cave Shrimp",
         emoji: "🦐",
         left: 17,
-        top: 84,
+        top: 82,
         spanish: "Camarón ciego de cenote",
-        maya: "Mehen xex",
-        mayaPron: 'Tiny cave shrimp',
-        badge: "Super Whiskers",
-        clue: "Look down on the rocky ledge in the lower left for see-through white critters with long antennae.",
-        fact: "Blind cave shrimp are almost completely transparent! Because it is so dark down here, they use super-long whiskers (antennae) to tap and feel their way across the limestone floor."
+        maya: "—",
+        clue: "Look on the rocky ledge at the bottom left for three tiny see-through shrimp with super-long whiskers.",
+        fact: "These delicate, translucent shrimp use extra-long antennae to feel their way across the limestone floor in total darkness."
       },
       {
         id: "eel",
@@ -688,45 +655,43 @@
         name: "Yucatán Blind Swamp Eel",
         emoji: "🐍",
         left: 86,
-        top: 79,
+        top: 80,
         spanish: "Anguila ciega",
-        maya: "Kanil ha'",
-        mayaPron: 'Water snake',
-        badge: "Cave Hideout",
-        clue: "Peek into the dark rocky cave opening at the bottom right to spot a slender pinkish creature.",
-        fact: "Even though it looks like a tiny pink dragon or snake, this is actually a rare cave fish! It hides inside rocky crevices and can even breathe a little air if it visits a cave pocket."
+        maya: "—",
+        clue: "Check the dark rocky crevice at the bottom right—something long and pale is peeking out!",
+        fact: "This rare, endangered cave eel has smooth pinkish skin and spends its whole life tucked inside flooded limestone caves."
       },
       {
         id: "stalactites",
         zone: 2,
-        name: "Submerged Stalactites & Stalagmites",
+        name: "Submerged Stalactites",
         emoji: "🪨",
         left: 72,
-        top: 32,
-        spanish: "Estalactitas y estalagmitas",
-        maya: "Tuunich",
-        mayaPron: 'Means "stone"',
-        badge: "Ice Age Clue",
-        clue: "Tap the giant mossy stone icicles and columns stretching from the ceiling down into the water.",
-        fact: "Rock icicles like these can ONLY grow in dry open air, drop by drop over thousands of years. Finding them underwater proves this entire cavern was a dry cave during the last Ice Age!"
+        top: 45,
+        spanish: "Estalactitas sumergidas",
+        maya: "—",
+        clue: "Tap the giant rocky icicle columns stretching from the cavern roof down into the deep water.",
+        fact: "Stalactites only grow in dry air—which proves this entire underwater cave was completely dry during the last Ice Age!"
       }
     ];
 
     // ==================== 2. STATE & DOM REFERENCES ====================
     let currentZone = 1;
     const discoveredIds = new Set();
-    let hintsEnabled = false;
     let soundEnabled = true;
     let currentClueIndex = 0;
     let activeSpecies = null;
-    const customImages = { 1: null, 2: null };
+    let currentClueText = "";
+
+    // Art Sources: Priority = Browser Upload (IndexedDB) > Repo File > Built-in Canvas
+    const uploadedImages = { 1: null, 2: null }; // { dataUrl, fileName }
+    const repoImages = { 1: null, 2: null };     // { url, fileName }
 
     let audioCtx = null;
 
     const viewport = document.getElementById("panorama-viewport");
-    const stage = document.getElementById("panorama-stage");
     const fallbackCanvas = document.getElementById("fallback-canvas");
-    const customPanoImg = document.getElementById("custom-panorama-img");
+    const panoramaImg = document.getElementById("panorama-img");
     const hotspotsLayer = document.getElementById("hotspots-layer");
     const zoneBadge = document.getElementById("zone-badge");
     const btnZone1 = document.getElementById("btn-zone-1");
@@ -734,11 +699,40 @@
     const journalProgress = document.getElementById("journal-progress");
     const buddyClueText = document.getElementById("buddy-clue-text");
     const buddyZoneCount = document.getElementById("buddy-zone-count");
-    const cyoaActionBtn = document.getElementById("cyoa-action-btn");
+    const buddyTag = document.getElementById("buddy-tag");
+    const buddyAvatar = document.getElementById("buddy-avatar");
+    const btnNewClue = document.getElementById("btn-new-clue");
+    const btnZoneCta = document.getElementById("btn-zone-cta");
 
-    // ==================== 3. INDEXEDDB PERSISTENCE FOR PANORAMAS ====================
-    const DB_NAME = "CenoteExplorerDB";
+    // ==================== 3. AUTO-DETECT REPO IMAGES + INDEXEDDB ====================
+    const DB_NAME = "CenoteExplorerGitHubDB";
     const STORE_NAME = "panoramas";
+
+    function probeImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+      });
+    }
+
+    async function detectRepoImages() {
+      for (const zId of [1, 2]) {
+        for (const candidate of ZONES[zId].repoCandidates) {
+          const exists = await probeImage(candidate);
+          if (exists) {
+            repoImages[zId] = {
+              url: candidate,
+              fileName: candidate.replace("./", "")
+            };
+            break;
+          }
+        }
+        updateCustomArtCardUI(zId);
+        if (currentZone === zId) applyZoneArtwork(zId);
+      }
+    }
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -755,17 +749,27 @@
       });
     }
 
-    async function saveImageToDB(zoneId, dataUrl, fileName) {
+    async function saveUploadToDB(zoneId, dataUrl, fileName) {
       try {
         const db = await openDB();
         const tx = db.transaction(STORE_NAME, "readwrite");
         tx.objectStore(STORE_NAME).put({ dataUrl, fileName }, `zone_${zoneId}`);
       } catch (err) {
-        console.warn("Could not save to IndexedDB:", err);
+        console.warn("IndexedDB save skipped:", err);
       }
     }
 
-    async function loadImagesFromDB() {
+    async function deleteUploadFromDB(zoneId) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(`zone_${zoneId}`);
+      } catch (err) {
+        console.warn("IndexedDB delete skipped:", err);
+      }
+    }
+
+    async function loadUploadsFromDB() {
       try {
         const db = await openDB();
         const tx = db.transaction(STORE_NAME, "readonly");
@@ -775,34 +779,75 @@
           const req = store.get(`zone_${zId}`);
           req.onsuccess = () => {
             if (req.result && req.result.dataUrl) {
-              customImages[zId] = req.result.dataUrl;
-              updateUploadThumb(zId, req.result.dataUrl, req.result.fileName || "Saved Panorama");
-              if (currentZone === zId) renderZone();
+              uploadedImages[zId] = {
+                dataUrl: req.result.dataUrl,
+                fileName: req.result.fileName || "Custom Upload"
+              };
+              updateCustomArtCardUI(zId);
+              if (currentZone === zId) applyZoneArtwork(zId);
             }
           };
         });
       } catch (err) {
-        console.warn("Could not load from IndexedDB:", err);
+        console.warn("IndexedDB load skipped:", err);
       }
     }
 
-    async function clearImagesInDB() {
-      try {
-        const db = await openDB();
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        tx.objectStore(STORE_NAME).clear();
-      } catch (err) {
-        console.warn("Could not clear IndexedDB:", err);
+    function getActiveArtForZone(zoneId) {
+      if (uploadedImages[zoneId]) {
+        return {
+          type: "upload",
+          src: uploadedImages[zoneId].dataUrl,
+          label: "Browser Upload"
+        };
+      }
+      if (repoImages[zoneId]) {
+        return {
+          type: "repo",
+          src: repoImages[zoneId].url,
+          label: `Repo File (${repoImages[zoneId].fileName})`
+        };
+      }
+      return {
+        type: "fallback",
+        src: null,
+        label: "Built-in Illustration"
+      };
+    }
+
+    function applyZoneArtwork(zoneId) {
+      const art = getActiveArtForZone(zoneId);
+      if (art.src) {
+        panoramaImg.src = art.src;
+        panoramaImg.classList.remove("hidden");
+        fallbackCanvas.classList.add("hidden");
+      } else {
+        panoramaImg.classList.add("hidden");
+        fallbackCanvas.classList.remove("hidden");
+        drawPainterlyCenote(zoneId);
       }
     }
 
-    // ==================== 4. PAINTERLY HIGH-RES CANVAS ARTWORK ====================
+    function updateCustomArtCardUI(zoneId) {
+      const art = getActiveArtForZone(zoneId);
+      const sourceEl = document.getElementById(`source-zone-${zoneId}`);
+      const thumbEl = document.getElementById(`thumb-zone-${zoneId}`);
+      if (!sourceEl || !thumbEl) return;
+
+      sourceEl.textContent = `Source: ${art.label}`;
+      if (art.src) {
+        thumbEl.innerHTML = `<img src="${art.src}" class="w-full h-full object-cover" alt="Zone ${zoneId} artwork" />`;
+      } else {
+        thumbEl.innerHTML = zoneId === 1 ? "☀️" : "🌊";
+      }
+    }
+
+    // ==================== 4. PAINTERLY HTML5 CANVAS FALLBACKS ====================
     function drawPainterlyCenote(zoneId) {
       const ctx = fallbackCanvas.getContext("2d");
       const W = 2100;
       const H = 900;
       ctx.clearRect(0, 0, W, H);
-
       if (zoneId === 1) {
         drawZone1Canvas(ctx, W, H);
       } else {
@@ -811,7 +856,7 @@
     }
 
     function drawZone1Canvas(ctx, W, H) {
-      // 1. Warm Sunlit Sky Gradient
+      // Warm Sunlit Sky
       const sky = ctx.createLinearGradient(0, 0, 0, 520);
       sky.addColorStop(0, "#7DD3FC");
       sky.addColorStop(0.55, "#FEF3C7");
@@ -872,7 +917,7 @@
       // Mossy Cap on Iguana Ledge
       ctx.fillStyle = "#4D7C0F";
       ctx.beginPath();
-      ctx.ellipse(525, 425, 115, 22, 0.05, 0, Math.PI * 2);
+      ctx.ellipse(525, 432, 115, 22, 0.05, 0, Math.PI * 2);
       ctx.fill();
 
       // Lush Ferns on Far Left
@@ -903,7 +948,6 @@
       ctx.strokeStyle = "#4A3928";
       ctx.stroke();
 
-      // Stalactites
       ctx.fillStyle = "#B8A284";
       [[1080, 65, 1105, 195, 1130, 85], [1165, 85, 1195, 250, 1225, 105], [1260, 105, 1285, 210, 1310, 120], [1360, 125, 1390, 265, 1420, 150]].forEach(([x1, y1, x2, y2, x3, y3]) => {
         ctx.beginPath();
@@ -925,7 +969,7 @@
         ctx.stroke();
       });
 
-      // Underwater Crystal-Clear Turquoise Water
+      // Crystal-Clear Turquoise Water
       const waterGrad = ctx.createLinearGradient(0, 525, 0, 900);
       waterGrad.addColorStop(0, "#2DD4BF");
       waterGrad.addColorStop(0.35, "#0D9488");
@@ -934,7 +978,7 @@
       ctx.fillStyle = waterGrad;
       ctx.fillRect(0, 525, W, 375);
 
-      // Volumetric Golden Sunbeams Piercing the Water
+      // Golden Underwater Sunbeams
       const beamGrad = ctx.createLinearGradient(1150, 120, 680, 900);
       beamGrad.addColorStop(0, "rgba(254, 240, 138, 0.52)");
       beamGrad.addColorStop(0.55, "rgba(103, 232, 249, 0.22)");
@@ -952,7 +996,7 @@
         ctx.fill();
       });
 
-      // Sandy Cenote Floor & Limestone Boulders
+      // Sandy Cenote Floor
       ctx.fillStyle = "rgba(214, 195, 145, 0.65)";
       ctx.beginPath();
       ctx.moveTo(0, 840);
@@ -962,7 +1006,7 @@
       ctx.lineTo(0, 900);
       ctx.fill();
 
-      // Submerged Strangler Fig Roots (Lower Left)
+      // Submerged Roots (Lower Left)
       ctx.strokeStyle = "#5C3D22";
       ctx.lineWidth = 11;
       ctx.lineCap = "round";
@@ -973,7 +1017,7 @@
         ctx.stroke();
       });
 
-      // Underwater Cavern Wall & Glowing Tunnel Portal (87%, 79% -> 1827, 711)
+      // Glowing Cavern Tunnel Portal (x: 86%, y: 80% -> 1806, 720)
       ctx.fillStyle = "#134E4A";
       ctx.beginPath();
       ctx.moveTo(1500, 525);
@@ -983,14 +1027,14 @@
       ctx.quadraticCurveTo(1560, 750, 1500, 525);
       ctx.fill();
 
-      const tunnelGlow = ctx.createRadialGradient(1827, 711, 20, 1827, 711, 165);
+      const tunnelGlow = ctx.createRadialGradient(1806, 720, 20, 1806, 720, 165);
       tunnelGlow.addColorStop(0, "#ECFEFF");
       tunnelGlow.addColorStop(0.38, "#22D3EE");
       tunnelGlow.addColorStop(0.75, "#0E7490");
       tunnelGlow.addColorStop(1, "#083344");
       ctx.fillStyle = tunnelGlow;
       ctx.beginPath();
-      ctx.ellipse(1827, 711, 165, 132, 0, 0, Math.PI * 2);
+      ctx.ellipse(1806, 720, 165, 132, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.lineWidth = 5;
       ctx.strokeStyle = "#083344";
@@ -1006,19 +1050,16 @@
       }
       ctx.stroke();
 
-      // --- SPECIES SILHOUETTES AT EXACT COORDINATES ---
-      // 1. Motmot (17%, 30% -> 357, 270)
+      // 1. Motmot (17%, 31% -> 357, 279)
       ctx.save();
-      ctx.translate(357, 270);
+      ctx.translate(357, 279);
       ctx.strokeStyle = "#5C3D22"; ctx.lineWidth = 9;
       ctx.beginPath(); ctx.moveTo(-110, 26); ctx.quadraticCurveTo(-15, 18, 95, 22); ctx.stroke();
-      // Racket tail
       ctx.strokeStyle = "#0284C7"; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(-6, 28); ctx.lineTo(-18, 124); ctx.moveTo(4, 28); ctx.lineTo(-4, 120); ctx.stroke();
       ctx.fillStyle = "#06B6D4";
       ctx.beginPath(); ctx.ellipse(-19, 134, 10, 16, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(-4, 128, 9, 14, 0, 0, Math.PI * 2); ctx.fill();
-      // Body & Head
       ctx.fillStyle = "#16A34A"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.ellipse(0, -6, 25, 33, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#EA580C";
@@ -1031,9 +1072,9 @@
       ctx.beginPath(); ctx.moveTo(22, -46); ctx.lineTo(52, -40); ctx.lineTo(22, -35); ctx.fill();
       ctx.restore();
 
-      // 2. Green Iguana (25%, 47% -> 525, 423)
+      // 2. Green Iguana (25%, 48% -> 525, 432)
       ctx.save();
-      ctx.translate(525, 423);
+      ctx.translate(525, 432);
       ctx.strokeStyle = "#4D7C0F"; ctx.lineWidth = 10;
       ctx.beginPath(); ctx.moveTo(-45, 5); ctx.quadraticCurveTo(-110, 18, -130, -10); ctx.stroke();
       ctx.fillStyle = "#65A30D"; ctx.strokeStyle = "#1A2E05"; ctx.lineWidth = 3;
@@ -1056,9 +1097,9 @@
       });
       ctx.restore();
 
-      // 4. Water Lilies (57%, 61% -> 1197, 549)
+      // 4. Water Lilies (58%, 62% -> 1218, 558)
       ctx.save();
-      ctx.translate(1197, 526);
+      ctx.translate(1218, 526);
       ctx.strokeStyle = "rgba(217, 249, 157, 0.8)"; ctx.lineWidth = 2.5;
       [-45, -18, 15, 48].forEach((lx) => {
         ctx.beginPath(); ctx.moveTo(lx, 6); ctx.quadraticCurveTo(lx + 12, 60, lx - 6, 115); ctx.stroke();
@@ -1070,9 +1111,9 @@
       ctx.beginPath(); ctx.moveTo(-2, 4); ctx.lineTo(15, -22); ctx.lineTo(32, 4); ctx.fill();
       ctx.restore();
 
-      // 5. Mayan Cichlids (15%, 80% -> 315, 720)
+      // 5. Mayan Cichlids (16%, 80% -> 336, 720)
       ctx.save();
-      ctx.translate(315, 720);
+      ctx.translate(336, 720);
       [[-50, -24, 1], [30, 12, 1.1], [-22, 42, 0.85]].forEach(([fx, fy, sc]) => {
         ctx.save(); ctx.translate(fx, fy); ctx.scale(sc, sc);
         ctx.fillStyle = "#CBD5E1"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.5;
@@ -1101,34 +1142,55 @@
     }
 
     function drawZone2Canvas(ctx, W, H) {
-      // Deep Underwater Cavern Gradient
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, "#062836");
-      bg.addColorStop(0.5, "#0E7490");
-      bg.addColorStop(0.56, "#155E75");
-      bg.addColorStop(1, "#042F2E");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
+      // 1. Upper Dry Air Cavern Roof & Bat Pocket (above y=215)
+      ctx.fillStyle = "#10282E";
+      ctx.fillRect(0, 0, W, 220);
 
-      // Dry Air Pocket at Top Center (for Cave Bats)
-      const pocket = ctx.createRadialGradient(930, 75, 20, 930, 75, 220);
+      // Dry Air Pocket Opening at Top Center (for Cave Bats)
+      const pocket = ctx.createRadialGradient(940, 85, 25, 940, 85, 260);
       pocket.addColorStop(0, "#ECFDF5");
-      pocket.addColorStop(0.6, "rgba(167, 243, 208, 0.72)");
-      pocket.addColorStop(1, "rgba(167, 243, 208, 0)");
+      pocket.addColorStop(0.55, "rgba(167, 243, 208, 0.78)");
+      pocket.addColorStop(1, "rgba(16, 40, 46, 0)");
       ctx.fillStyle = pocket;
       ctx.beginPath();
-      ctx.ellipse(930, 85, 240, 115, 0, 0, Math.PI * 2);
+      ctx.ellipse(940, 110, 280, 110, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Glowing Exit Tunnel on Far Left (13%, 40% -> 273, 360)
-      const exitGlow = ctx.createRadialGradient(273, 360, 20, 273, 360, 175);
+      // 2. Deep Underwater Cavern (clearly below y=215)
+      const waterBg = ctx.createLinearGradient(0, 215, 0, H);
+      waterBg.addColorStop(0, "#0E7490");
+      waterBg.addColorStop(0.45, "#155E75");
+      waterBg.addColorStop(0.75, "#0B3B49");
+      waterBg.addColorStop(1, "#04242C");
+      ctx.fillStyle = waterBg;
+      ctx.fillRect(0, 215, W, H - 215);
+
+      // Underwater Light Shafts refracting down from the top opening
+      const shaftGrad = ctx.createLinearGradient(960, 215, 1050, 850);
+      shaftGrad.addColorStop(0, "rgba(165, 243, 252, 0.34)");
+      shaftGrad.addColorStop(0.6, "rgba(34, 211, 238, 0.12)");
+      shaftGrad.addColorStop(1, "rgba(34, 211, 238, 0)");
+      ctx.fillStyle = shaftGrad;
+      [
+        [[810, 215], [960, 215], [820, 860], [640, 860]],
+        [[990, 215], [1160, 215], [1280, 860], [1020, 860]]
+      ].forEach((pts) => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        pts.slice(1).forEach((p) => ctx.lineTo(p[0], p[1]));
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // Glowing Exit Tunnel on Far Left (12%, 46% -> 252, 414)
+      const exitGlow = ctx.createRadialGradient(252, 414, 20, 252, 414, 175);
       exitGlow.addColorStop(0, "#ECFEFF");
       exitGlow.addColorStop(0.4, "#22D3EE");
       exitGlow.addColorStop(0.78, "#0E7490");
-      exitGlow.addColorStop(1, "#062836");
+      exitGlow.addColorStop(1, "rgba(11, 59, 73, 0)");
       ctx.fillStyle = exitGlow;
       ctx.beginPath();
-      ctx.ellipse(273, 360, 175, 145, 0, 0, Math.PI * 2);
+      ctx.ellipse(252, 414, 175, 145, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // Limestone Cavern Ceiling & Stalactites
@@ -1140,24 +1202,34 @@
       ctx.lineWidth = 4;
 
       ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(740, 0); ctx.lineTo(700, 150); ctx.lineTo(630, 250);
-      ctx.lineTo(580, 110); ctx.lineTo(510, 280); ctx.lineTo(450, 120); ctx.lineTo(240, 100);
+      ctx.moveTo(0, 0); ctx.lineTo(740, 0); ctx.lineTo(700, 150); ctx.lineTo(630, 240);
+      ctx.lineTo(580, 110); ctx.lineTo(510, 260); ctx.lineTo(450, 120); ctx.lineTo(240, 100);
       ctx.lineTo(130, 210); ctx.lineTo(0, 160); ctx.closePath();
       ctx.fill(); ctx.stroke();
 
       ctx.beginPath();
-      ctx.moveTo(1160, 0); ctx.lineTo(2100, 0); ctx.lineTo(2100, 250); ctx.lineTo(1950, 160);
-      ctx.lineTo(1860, 320); ctx.lineTo(1760, 140); ctx.lineTo(1660, 290); ctx.lineTo(1512, 420);
+      ctx.moveTo(1160, 0); ctx.lineTo(2100, 0); ctx.lineTo(2100, 240); ctx.lineTo(1950, 160);
+      ctx.lineTo(1860, 310); ctx.lineTo(1760, 140); ctx.lineTo(1660, 280); ctx.lineTo(1512, 400);
       ctx.lineTo(1420, 150); ctx.lineTo(1310, 250); ctx.lineTo(1220, 100); ctx.closePath();
       ctx.fill(); ctx.stroke();
 
-      // Giant Submerged Stalactite & Stalagmite Column (72%, 32% -> 1512, 288)
+      // Giant Submerged Stalactite & Stalagmite Column (72%, 45% -> 1512, 405)
       ctx.fillStyle = "#2A4D52";
       ctx.beginPath();
       ctx.moveTo(1465, 0); ctx.lineTo(1565, 0); ctx.lineTo(1545, 340); ctx.lineTo(1585, 640);
       ctx.lineTo(1630, 880); ctx.lineTo(1420, 880); ctx.lineTo(1475, 620); ctx.lineTo(1490, 340);
       ctx.closePath();
       ctx.fill(); ctx.stroke();
+
+      // Clear Upper Waterline separating dry bat pocket from underwater cavern (y=215)
+      ctx.strokeStyle = "rgba(224, 242, 254, 0.92)";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(0, 215);
+      for (let x = 0; x <= W; x += 140) {
+        ctx.quadraticCurveTo(x + 70, 207, x + 140, 215);
+      }
+      ctx.stroke();
 
       // Cavern Floor, Left Ledge & Right Crevice
       ctx.fillStyle = "#16353B";
@@ -1173,34 +1245,31 @@
       ctx.ellipse(1845, 730, 135, 72, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3. The Halocline (wavy shimmering layer at 55% -> y=495)
-      const haloGrad = ctx.createLinearGradient(0, 480, 0, 540);
-      haloGrad.addColorStop(0, "rgba(165, 243, 252, 0.85)");
-      haloGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.4)");
+      // 3. Soft Misty Underwater Halocline Shimmer (58% -> y=522)
+      const haloGrad = ctx.createLinearGradient(0, 495, 0, 565);
+      haloGrad.addColorStop(0, "rgba(165, 243, 252, 0)");
+      haloGrad.addColorStop(0.5, "rgba(207, 250, 254, 0.38)");
       haloGrad.addColorStop(1, "rgba(34, 211, 238, 0)");
       ctx.fillStyle = haloGrad;
       ctx.beginPath();
-      ctx.moveTo(0, 495);
-      for (let x = 0; x <= W; x += 200) {
-        ctx.quadraticCurveTo(x + 100, 472, x + 200, 495);
+      ctx.moveTo(0, 522);
+      for (let x = 0; x <= W; x += 260) {
+        ctx.quadraticCurveTo(x + 130, 502, x + 260, 522);
       }
-      ctx.lineTo(W, 545);
-      ctx.lineTo(0, 545);
+      ctx.lineTo(W, 565);
+      ctx.lineTo(0, 565);
       ctx.fill();
 
-      ctx.strokeStyle = "rgba(236, 254, 255, 0.9)";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(0, 495);
-      for (let x = 0; x <= W; x += 200) {
-        ctx.quadraticCurveTo(x + 100, 472, x + 200, 495);
-      }
-      ctx.stroke();
+      // Subtle Rising Bubbles Underwater
+      ctx.strokeStyle = "rgba(224, 242, 254, 0.55)";
+      ctx.lineWidth = 2;
+      [[680, 340, 6], [700, 290, 4], [1160, 460, 7], [1185, 410, 5], [1640, 620, 6]].forEach(([bx, by, br]) => {
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke();
+      });
 
-      // --- SPECIES SILHOUETTES AT EXACT COORDINATES ---
-      // 1. Cave Bats (43%, 11% -> 903, 99)
+      // 1. Cave Bats in Dry Top Pocket (43%, 10% -> 903, 90)
       ctx.save();
-      ctx.translate(903, 99);
+      ctx.translate(903, 90);
       ctx.fillStyle = "#5C3D22"; ctx.strokeStyle = "#1E130A"; ctx.lineWidth = 2.5;
       [-32, 0, 32].forEach((bx, idx) => {
         ctx.beginPath(); ctx.ellipse(bx, 12 + (idx === 1 ? 5 : 0), 11, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1208,9 +1277,9 @@
       });
       ctx.restore();
 
-      // 2. Mexican Blind Brotula (51%, 41% -> 1071, 369)
+      // 2. Mexican Blind Brotula clearly underwater (49%, 42% -> 1029, 378)
       ctx.save();
-      ctx.translate(1071, 369);
+      ctx.translate(1029, 378);
       [[30, -24, -0.1, 1], [-50, 34, 0.08, 0.92]].forEach(([fx, fy, rot, sc]) => {
         ctx.save(); ctx.translate(fx, fy); ctx.rotate(rot); ctx.scale(sc, sc);
         ctx.fillStyle = "#FCE7F3"; ctx.strokeStyle = "#9D174D"; ctx.lineWidth = 2.5;
@@ -1220,9 +1289,9 @@
       });
       ctx.restore();
 
-      // 4. Blind Cave Shrimp (17%, 84% -> 357, 756)
+      // 4. Blind Cave Shrimp (17%, 82% -> 357, 738)
       ctx.save();
-      ctx.translate(357, 756);
+      ctx.translate(357, 738);
       ctx.fillStyle = "rgba(248, 250, 252, 0.92)"; ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2;
       [[-75, -16], [10, 20], [88, -22]].forEach(([sx, sy]) => {
         ctx.save(); ctx.translate(sx, sy);
@@ -1233,9 +1302,9 @@
       });
       ctx.restore();
 
-      // 5. Yucatán Blind Swamp Eel (86%, 79% -> 1806, 711)
+      // 5. Yucatán Blind Swamp Eel (86%, 80% -> 1806, 720)
       ctx.save();
-      ctx.translate(1806, 711);
+      ctx.translate(1806, 720);
       ctx.fillStyle = "#FBCFE8"; ctx.strokeStyle = "#831843"; ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(90, 22);
@@ -1263,7 +1332,7 @@
     function toggleAudio() {
       soundEnabled = !soundEnabled;
       document.getElementById("audio-icon").textContent = soundEnabled ? "🔊" : "🔇";
-      document.getElementById("audio-label").textContent = soundEnabled ? "Sound On" : "Muted";
+      document.getElementById("audio-label").textContent = soundEnabled ? "SFX On" : "Muted";
       if (soundEnabled) {
         playChime(true);
       } else if ("speechSynthesis" in window) {
@@ -1286,12 +1355,12 @@
         osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.001, start);
         gain.gain.linearRampToValueAtTime(isSoft ? 0.08 : 0.14, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.38);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(start);
-        osc.stop(start + 0.42);
+        osc.stop(start + 0.4);
       });
     }
 
@@ -1300,7 +1369,6 @@
       initAudio();
       if (!audioCtx) return;
 
-      // Rising bubble pops
       for (let i = 0; i < 8; i++) {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1326,34 +1394,21 @@
     function renderZone() {
       const zone = ZONES[currentZone];
       zoneBadge.textContent = zone.shortName;
+      applyZoneArtwork(currentZone);
 
-      // Show custom uploaded panorama OR built-in high-detail canvas
-      if (customImages[currentZone]) {
-        customPanoImg.src = customImages[currentZone];
-        customPanoImg.classList.remove("hidden");
-        fallbackCanvas.classList.add("hidden");
-      } else {
-        customPanoImg.classList.add("hidden");
-        fallbackCanvas.classList.remove("hidden");
-        drawPainterlyCenote(currentZone);
-      }
-
-      // Update HUD Zone Switcher Pills
+      // Update Top Zone Switcher Pills
       if (currentZone === 1) {
         btnZone1.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-amber-400 text-cyan-950 shadow";
-        btnZone2.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 text-cyan-100 hover:bg-cyan-800/70";
-        cyoaActionBtn.innerHTML = "<span>🌊</span> Dive into Cavern!";
+        btnZone2.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 text-teal-100 hover:bg-teal-800/70";
       } else {
         btnZone2.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-cyan-400 text-cyan-950 shadow";
-        btnZone1.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 text-cyan-100 hover:bg-cyan-800/70";
-        cyoaActionBtn.innerHTML = "<span>☀️</span> Swim to Shallows!";
+        btnZone1.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 text-teal-100 hover:bg-teal-800/70";
       }
 
-      // Rebuild Hotspots & Portal
+      // Rebuild Hotspots & In-Scene Portal
       hotspotsLayer.innerHTML = "";
-      hotspotsLayer.classList.toggle("hints-active", hintsEnabled);
-
       const zoneSpecies = SPECIES.filter((s) => s.zone === currentZone);
+
       zoneSpecies.forEach((sp) => {
         const isFound = discoveredIds.has(sp.id);
         const btn = document.createElement("button");
@@ -1366,11 +1421,11 @@
 
         if (isFound) {
           btn.innerHTML = `
-            <div class="w-11 h-11 rounded-full bg-emerald-500 border-[3px] border-white shadow-xl flex items-center justify-center text-xl relative">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 border-[3px] border-white shadow-xl flex items-center justify-center text-xl relative">
               <span>${sp.emoji}</span>
-              <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-300 text-cyan-950 text-[11px] font-black flex items-center justify-center border-2 border-white">✓</span>
+              <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-black flex items-center justify-center border-2 border-white">✓</span>
             </div>
-            <span class="mt-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 text-emerald-100 border border-emerald-400/50 text-[11px] font-extrabold whitespace-nowrap shadow-md">
+            <span class="mt-1 px-2.5 py-0.5 rounded-full bg-teal-950/90 text-amber-200 border border-amber-300/50 text-[11px] font-extrabold whitespace-nowrap shadow-md">
               ${sp.name}
             </span>
           `;
@@ -1389,7 +1444,7 @@
         hotspotsLayer.appendChild(btn);
       });
 
-      // In-Scene Glowing Portal Button
+      // Glowing Cyan Portal Pill
       const portal = zone.portal;
       const portalBtn = document.createElement("button");
       portalBtn.type = "button";
@@ -1406,7 +1461,7 @@
       updateHUD();
     }
 
-    // ==================== 7. ZONE DIVE / SURFACE TRANSITION ====================
+    // ==================== 7. ZONE TRANSITION ====================
     function switchZone(targetZone, withAnimation = true) {
       if (targetZone === currentZone) return;
 
@@ -1419,7 +1474,7 @@
           ? "Diving into the Deep Cavern..."
           : "Swimming Up to the Sunlit Shallows...";
         document.getElementById("dive-subtitle").textContent = divingDown
-          ? "Watch for the shimmering halocline and glowing cave creatures!"
+          ? "Watch for the shimmering halocline and cave creatures!"
           : "Back up toward the hanging roots and golden sunbeams!";
 
         const bubblesContainer = document.getElementById("bubbles-container");
@@ -1432,7 +1487,7 @@
           b.style.height = `${size}px`;
           b.style.left = `${Math.random() * 100}%`;
           b.style.animationDuration = `${0.85 + Math.random() * 1.1}s`;
-          b.style.animationDelay = `${Math.random() * 0.3}s`;
+          b.style.animationDelay = `${Math.random() * 0.25}s`;
           bubblesContainer.appendChild(b);
         }
 
@@ -1448,12 +1503,12 @@
             } else {
               viewport.scrollTo({ left: Math.max(0, viewport.scrollWidth - viewport.clientWidth), behavior: "auto" });
             }
-          }, 50);
-        }, 420);
+          }, 40);
+        }, 400);
 
         setTimeout(() => {
           overlay.classList.remove("active");
-        }, 1150);
+        }, 1100);
       } else {
         currentZone = targetZone;
         currentClueIndex = 0;
@@ -1461,7 +1516,7 @@
       }
     }
 
-    // ==================== 8. DIVE BUDDY HUD & HINTS ====================
+    // ==================== 8. DIVE BUDDY "I SPY" HUD ====================
     function updateHUD() {
       journalProgress.textContent = `${discoveredIds.size} / ${SPECIES.length} Found`;
 
@@ -1469,19 +1524,38 @@
       const foundInZone = zoneSpecies.filter((s) => discoveredIds.has(s.id));
       const undiscovered = zoneSpecies.filter((s) => !discoveredIds.has(s.id));
 
-      buddyZoneCount.textContent = `${foundInZone.length}/${zoneSpecies.length} in this zone`;
+      buddyZoneCount.textContent = `${foundInZone.length} / ${zoneSpecies.length} in this zone`;
 
-      if (undiscovered.length === 0) {
-        if (discoveredIds.size === SPECIES.length) {
-          buddyClueText.textContent = "🎉 Woohoo! You found all 12 Yucatán cenote wonders! Open your Explorer Journal to celebrate!";
-        } else {
-          buddyClueText.textContent = currentZone === 1
-            ? "🌟 You found everything in the Sunlit Shallows! Tap the glowing blue tunnel on the right to dive deeper!"
-            : "🌟 Amazing! You found every Deep Cavern wonder! Swim back up through the left tunnel to finish the Shallows!";
-        }
+      if (discoveredIds.size === SPECIES.length) {
+        buddyAvatar.textContent = "🏆";
+        buddyTag.textContent = "Master Cenote Explorer!";
+        buddyTag.className = "text-xs font-extrabold uppercase tracking-wider text-amber-950 bg-amber-300 px-2.5 py-0.5 rounded-full";
+        currentClueText = "🎉 Woohoo! You found all 12 Yucatán cenote wonders! Open your Explorer Journal to celebrate!";
+        buddyClueText.textContent = currentClueText;
+        btnNewClue.classList.add("hidden");
+        btnZoneCta.classList.add("hidden");
+      } else if (undiscovered.length === 0) {
+        buddyAvatar.textContent = "🌟";
+        buddyTag.textContent = "Zone Complete!";
+        buddyTag.className = "text-xs font-extrabold uppercase tracking-wider text-emerald-950 bg-emerald-200 px-2.5 py-0.5 rounded-full";
+        currentClueText = currentZone === 1
+          ? "Awesome job! You found all 6 in the Sunlit Shallows—now dive into the Deep Cavern to find the rest!"
+          : "Amazing! You found all 6 in the Deep Cavern—now swim back up to the Sunlit Shallows!";
+        buddyClueText.textContent = currentClueText;
+        btnNewClue.classList.add("hidden");
+        btnZoneCta.classList.remove("hidden");
+        btnZoneCta.innerHTML = currentZone === 1
+          ? "<span>🌊</span> Dive Into Cavern"
+          : "<span>☀️</span> Swim to Shallows";
       } else {
+        buddyAvatar.textContent = "🤿";
+        buddyTag.textContent = "Dive Buddy I Spy";
+        buddyTag.className = "text-xs font-extrabold uppercase tracking-wider text-teal-900 bg-teal-100 px-2 py-0.5 rounded-full";
         const target = undiscovered[currentClueIndex % undiscovered.length];
+        currentClueText = target.clue;
         buddyClueText.textContent = `"${target.clue}"`;
+        btnNewClue.classList.remove("hidden");
+        btnZoneCta.classList.add("hidden");
       }
     }
 
@@ -1491,98 +1565,53 @@
       updateHUD();
     }
 
-    function toggleHints() {
-      hintsEnabled = !hintsEnabled;
-      hotspotsLayer.classList.toggle("hints-active", hintsEnabled);
-      const btn = document.getElementById("btn-hint-toggle");
-      if (hintsEnabled) {
-        btn.classList.add("bg-amber-400", "text-cyan-950", "border-amber-200");
-        btn.classList.remove("bg-cyan-900/90", "text-cyan-100");
-        playChime(true);
-      } else {
-        btn.classList.remove("bg-amber-400", "text-cyan-950", "border-amber-200");
-        btn.classList.add("bg-cyan-900/90", "text-cyan-100");
-      }
-    }
-
-    function showMeWhere() {
-      const undiscovered = SPECIES.filter((s) => s.zone === currentZone && !discoveredIds.has(s.id));
-      if (undiscovered.length === 0) {
-        panToPercentage(ZONES[currentZone].portal.left);
-        return;
-      }
-      const target = undiscovered[currentClueIndex % undiscovered.length];
-      panToPercentage(target.left);
-
-      const el = document.getElementById(`hotspot-${target.id}`);
-      if (el) {
-        el.classList.add("hotspot-spotlight");
-        setTimeout(() => el.classList.remove("hotspot-spotlight"), 2600);
-      }
-      playChime(true);
-    }
-
-    function panToPercentage(percentX) {
-      const targetX = (percentX / 100) * stage.offsetWidth - viewport.clientWidth / 2;
-      viewport.scrollTo({ left: Math.max(0, targetX), behavior: "smooth" });
+    function readClueAloud() {
+      if (!currentClueText || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(currentClueText);
+      utter.lang = "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
     }
 
     function panBy(deltaX) {
       viewport.scrollBy({ left: deltaX, behavior: "smooth" });
     }
 
-    // ==================== 9. FIELD GUIDE MODAL & SPEECH ====================
+    // ==================== 9. FIELD GUIDE CARD MODAL & SPEECH ====================
     function openSpeciesModal(speciesId) {
       const sp = SPECIES.find((s) => s.id === speciesId);
       if (!sp) return;
 
       activeSpecies = sp;
-      playChime(true);
+      const isNewDiscovery = !discoveredIds.has(sp.id);
 
-      document.getElementById("modal-emoji").textContent = sp.emoji;
-      document.getElementById("modal-badge").textContent = sp.badge;
-      document.getElementById("modal-english").textContent = sp.name;
-      document.getElementById("modal-spanish").textContent = sp.spanish;
-      document.getElementById("modal-maya").textContent = sp.maya;
-      document.getElementById("modal-maya-pron").textContent = sp.mayaPron;
-      document.getElementById("modal-fact").textContent = sp.fact;
-
-      updateModalStampUI();
-
-      const modal = document.getElementById("species-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function updateModalStampUI() {
-      if (!activeSpecies) return;
-      const isFound = discoveredIds.has(activeSpecies.id);
-      const statusEl = document.getElementById("modal-stamp-status");
-      const btnEl = document.getElementById("modal-stamp-btn");
-
-      if (isFound) {
-        statusEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-800 animate-stamp">✅ Stamped in Journal!</span>`;
-        btnEl.textContent = "Keep Exploring! ➔";
-      } else {
-        statusEl.innerHTML = `<span class="text-amber-800 font-bold text-xs sm:text-sm">New Discovery!</span>`;
-        btnEl.textContent = "Stamp in Journal! ✨";
-      }
-    }
-
-    function stampCurrentSpecies() {
-      if (!activeSpecies) return;
-      const isNew = !discoveredIds.has(activeSpecies.id);
-      if (isNew) {
-        discoveredIds.add(activeSpecies.id);
+      if (isNewDiscovery) {
+        discoveredIds.add(sp.id);
         playChime(false);
         renderZone();
-        updateModalStampUI();
         if (discoveredIds.size === SPECIES.length) {
           launchConfetti();
         }
       } else {
-        closeSpeciesModal();
+        playChime(true);
       }
+
+      document.getElementById("modal-emoji").textContent = sp.emoji;
+      document.getElementById("modal-zone-badge").textContent = ZONES[sp.zone].shortName;
+      document.getElementById("modal-english").textContent = sp.name;
+      document.getElementById("modal-spanish").textContent = sp.spanish;
+      document.getElementById("modal-maya").textContent = sp.maya;
+      document.getElementById("modal-fact").textContent = sp.fact;
+
+      const statusEl = document.getElementById("modal-stamp-status");
+      statusEl.innerHTML = isNewDiscovery
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-800 animate-stamp">✨ New Stamp Collected!</span>`
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900">✓ In Your Journal</span>`;
+
+      const modal = document.getElementById("species-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
     function closeSpeciesModal(e) {
@@ -1591,6 +1620,11 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function closeAndNextClue() {
+      closeSpeciesModal();
+      nextClue();
     }
 
     function speakSpanish() {
@@ -1638,7 +1672,7 @@
               const found = discoveredIds.has(sp.id);
               return `
                 <button
-                  onclick="${found ? `closeJournal(); openSpeciesModal('${sp.id}')` : `jumpToUndiscovered(${sp.zone})`}"
+                  onclick="${found ? `closeJournal(); openSpeciesModal('${sp.id}')` : `jumpToZone(${sp.zone})`}"
                   class="text-left p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                     found
                       ? "bg-white border-teal-300 hover:border-teal-500 shadow-sm hover:shadow-md"
@@ -1658,7 +1692,7 @@
                       ${found ? sp.name : "??? Mystery Species"}
                     </p>
                     <p class="text-xs font-bold mt-0.5 ${found ? "text-teal-700" : "text-slate-400"}">
-                      ${found ? `${sp.spanish} • ${sp.maya}` : "Tap to explore this zone"}
+                      ${found ? `${sp.spanish}${sp.maya !== "—" ? ` • ${sp.maya}` : ""}` : "Tap to explore this zone"}
                     </p>
                   </div>
                 </button>
@@ -1681,14 +1715,16 @@
       modal.classList.remove("flex");
     }
 
-    function jumpToUndiscovered(zoneId) {
+    function jumpToZone(zoneId) {
       closeJournal();
       if (currentZone !== zoneId) switchZone(zoneId, true);
     }
 
-    // ==================== 11. UPLOAD PANORAMAS MODAL & DRAG-DROP ====================
+    // ==================== 11. CUSTOM ART MODAL & DRAG-DROP ====================
     function openUploadModal() {
       playChime(true);
+      updateCustomArtCardUI(1);
+      updateCustomArtCardUI(2);
       const modal = document.getElementById("upload-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1706,34 +1742,29 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         const dataUrl = e.target.result;
-        customImages[zoneId] = dataUrl;
-        updateUploadThumb(zoneId, dataUrl, file.name);
-        saveImageToDB(zoneId, dataUrl, file.name);
+        uploadedImages[zoneId] = { dataUrl, fileName: file.name };
+        saveUploadToDB(zoneId, dataUrl, file.name);
+        updateCustomArtCardUI(zoneId);
+        if (currentZone === zoneId) applyZoneArtwork(zoneId);
         playChime(false);
-        renderZone();
       };
       reader.readAsDataURL(file);
     }
 
-    function updateUploadThumb(zoneId, dataUrl, fileName) {
-      document.getElementById(`thumb-zone-${zoneId}`).innerHTML =
-        `<img src="${dataUrl}" class="w-full h-full object-cover" alt="Zone ${zoneId} preview" />`;
-      document.getElementById(`status-zone-${zoneId}`).textContent = `Loaded: ${fileName}`;
-    }
-
-    function resetAllCustomImages() {
-      customImages[1] = null;
-      customImages[2] = null;
-      document.getElementById("thumb-zone-1").innerHTML = "☀️";
-      document.getElementById("thumb-zone-2").innerHTML = "🌊";
-      document.getElementById("status-zone-1").textContent = "Using built-in storybook art";
-      document.getElementById("status-zone-2").textContent = "Using built-in storybook art";
-      clearImagesInDB();
+    function resetZoneUpload(zoneId) {
+      uploadedImages[zoneId] = null;
+      deleteUploadFromDB(zoneId);
+      updateCustomArtCardUI(zoneId);
+      if (currentZone === zoneId) applyZoneArtwork(zoneId);
       playChime(true);
-      renderZone();
     }
 
-    // Wire up drag-and-drop on both upload cards
+    function resetAllUploads() {
+      resetZoneUpload(1);
+      resetZoneUpload(2);
+    }
+
+    // Wire up drag-and-drop on both upload dropzones
     [1, 2].forEach((zId) => {
       const dz = document.getElementById(`dropzone-${zId}`);
       dz.addEventListener("dragover", (e) => {
@@ -1775,7 +1806,6 @@
     const DRAG_THRESHOLD = 6;
 
     viewport.addEventListener("pointerdown", (e) => {
-      // Never intercept clicks on interactive UI elements
       if (e.target.closest("button, .hotspot, .portal-btn, .modal, .hud")) return;
       if (e.button !== 0 && e.pointerType === "mouse") return;
 
@@ -1803,7 +1833,6 @@
       viewport.classList.remove("is-dragging");
     });
 
-    // Horizontal mouse-wheel panning
     viewport.addEventListener("wheel", (e) => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
@@ -1811,7 +1840,6 @@
       }
     }, { passive: false });
 
-    // Keyboard arrow panning & Escape to close modals
     window.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") panBy(300);
       if (e.key === "ArrowLeft") panBy(-300);
@@ -1825,7 +1853,8 @@
     // ==================== 13. INITIALIZE APP ====================
     window.onload = function () {
       renderZone();
-      loadImagesFromDB();
+      detectRepoImages();
+      loadUploadsFromDB();
     };
   </script>
 </body>
